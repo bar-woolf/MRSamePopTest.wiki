@@ -1,7 +1,7 @@
 # A simple falsification test for the Two-Sample Mendelian randomisation 'same population' assumption.
 
 ## Background 
-This package runs a simple falsification test for the 'same population' assumption made by 2SMR. In order for 2SMR estimates to be meaningful, effects must be drawn from the same population. Intuitively, if this were true, then there would only be chance differences between effect estimates for the same phenotype from the two studies. Hence, if data on the exposure and/or outcome (or a different phenotype) is available from both the exposure and outcome samples we can test the 'same population' assumption by testing if the average difference in SNP effects is zero. The test runs a fixed and/or random effects meta-analysis of the difference in the SNP-phenotype effect estimates between the outcome and exposure. For more information please see the preprint (insert DIO).  n.b. this package requires the installation of the 'meta' package.
+This package runs a simple falsification test for the 'same population' assumption made by 2SMR. In order for 2SMR estimates to be meaningful, effects must be drawn from the same population. Intuitively, if this were true, then there would only be chance differences between effect estimates for the same phenotype from the two studies. Hence, if data on the exposure and/or outcome (or a different phenotype) is available from both the exposure and outcome samples we can test the 'same population' assumption by testing if the average difference in SNP effects is zero. The test runs a fixed and/or random effects meta-analysis of the difference in the SNP-phenotype effect estimates between the outcome and exposure. For more information please see the preprint (https://doi.org/10.31219/osf.io/gvt87).  n.b. this package requires the installation of the 'meta' package.
 
 ### Things to think about when applying the test
 
@@ -16,7 +16,7 @@ Winner's Curse could bias our test anti-conservatively in studies that do not ad
 Different amounts of residual confounding or selection bias in the GWAS estimates, and lack of harmonisation, could bias the test.
 
 ## Citation 
-TBA
+Woolf, B., Sallis, H., Munafo, M. R., & Gill, D. (2022, June 21). MRSamePopTest: Introducing a simple falsification test for the Two-Sample Mendelian randomisation ‘same population’ assumption. https://doi.org/10.31219/osf.io/gvt87
 
 ## Installation  
 
@@ -90,7 +90,7 @@ snp_comp<-merge(dat[,c("SNP","beta.outcome","effect_allele.exposure","se.outcome
 
 same_pop_test(SNPlist=snp_comp$SNP, Bexp=snp_comp$beta.ukb, Bout=snp_comp$beta.outcome, SEexp=snp_comp$se.ukb, SEout=snp_comp$se.outcome, Random=T, Fixed=F)
 
-#example taken from (insert DIO)
+#example taken from (https://doi.org/10.31219/osf.io/gvt87)
 
 ## Source code 
 
