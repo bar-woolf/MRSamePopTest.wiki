@@ -20,6 +20,8 @@ Woolf, B., Sallis, H., Munafo, M. R., & Gill, D. (2022, June 21). MRSamePopTest:
 
 ## Installation  
 
+install.packages("meta")
+
 install.packages("devtools")
 
 devtools::install_github('bar-woolf/MRSamePopTest')
