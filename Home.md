@@ -7,7 +7,9 @@ This package runs a simple falsification test for the 'same population' assumpti
 
 Binary phenotypes from a BOLT-LMM are on the risk difference scale, while those from PLINK are on the OR scale. IF you want to use this method in such an instance you will need to convert between the two (see https://doi.org/10.5523/bris.pnoat8cxo0u52p6ynfaekeigi for more details).
 
-Differences in measurement accuracy or precision between GWASs, among other things, could introduce heterogeneity and warrant the use of a random effects meta-analysis rather than a fixed effects one.
+Under the null hypothesis, all differences are homogeneous. We would therefore generally suggest implementing the test using a fixed effects meta-analysis. 
+
+The current test assumes that SNPs are not in LD with each other. Please email me if you would be interested in having a version which can account for correlated variants. 
 
 Because of imprecision in SNP effect estimates, this test is likely to be underpowered when MR/GWASs would be underpowered. 
 
