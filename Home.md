@@ -22,6 +22,8 @@ Woolf, B., Sallis, H., Munafo, M. R., & Gill, D. (2022, June 21). MRSamePopTest:
 
 ## Installation  
 
+install.packages("RecordTest")
+
 install.packages("meta")
 
 install.packages("devtools")
@@ -40,6 +42,7 @@ same_pop_test(
   SNPlist,
   Random = T,
   Fixed = T,
+  Fisher = F,
   sm = "md"
 )
 
@@ -57,6 +60,8 @@ SNPlist: list of rsid's for the SNPs used.
 Random: Logical indicating if a random effects meta-analysis should run, defult = T.
 
 Fixed: Logical indicating if a fiexed effects meta-analysis should run, defult = T.
+
+Fisher: If to use Fisher's method or IVW to cobine estimates, defult = F.
 
 sm: A character string indicating underlying summary measure, e.g., "RD", "RR", "OR", "ASD", "HR", "MD", "SMD", or "ROM".
 
@@ -98,11 +103,18 @@ same_pop_test(SNPlist=snp_comp$SNP, Bexp=snp_comp$beta.ukb, Bout=snp_comp$beta.o
 
 ## Source code 
 
-same_pop_test <- function(Bexp, Bout, SEexp, SEout, SNPlist, Random=T, Fixed=T,sm="md"){
-  diff<-Bout-Bexp
+same_pop_test <- function(Bexp, Bout, SEexp, SEout, SNPlist, Fisher=F, Random=T, Fixed=T,sm="md"){
+  Bout<-Bout*sign(Bexp)
+  Bexp<-abs(Bexp)
+  diff<-Bexp-Bout
   sediff<-(SEexp^2+SEout^2)^0.5
-  meta::forest(meta.comp <- meta::metagen(TE=diff, seTE=sediff ,   test.subgroup=F, studlab = SNPlist, fixed = Fixed, random=Random,  sm=sm, tau.common = FALSE),  leftcols = c("studlab","effect.ci") ,leftlabs=c("SNP","Difference [95% CI]"), smlab="", rightcols =F)
-  return(meta.comp) }
+  if(Fisher==T){
+    p.diff<-2*pnorm(abs((diff)/sediff),low=F)
+    return(RecordTest::fisher.method(p.diff))
+  }
+  if(Fisher==F){
+    meta::forest(meta.comp <- meta::metagen(TE=diff, seTE=sediff ,   test.subgroup=F, studlab = SNPlist, fixed = Fixed, random=Random,  sm=sm, tau.common = FALSE),  leftcols = c("studlab","effect.ci") ,leftlabs=c("SNP","Difference [95% CI]"), smlab="", rightcols =F)
+    return(meta.comp) }}
 
 ## Contact 
 
